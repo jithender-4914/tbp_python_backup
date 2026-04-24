@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="/frontend/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="top-nav row">
+      <a class="button" href="/docs">API Docs</a>
+      <a class="button ghost" href="/">Logout</a>
+    </div>
+
+    <div class="card" style="margin-bottom: 14px;">
+      <h1>Admin Dashboard</h1>
+      <p>Welcome, <b id="welcomeName">Admin</b>. Analyze crop risk with one simple flow.</p>
+    </div>
+
+    <section class="card dashboard-shell" style="text-align: center; padding: 20px;">
+      <h2>District Monitor</h2>
+      <div style="margin-bottom: 20px;">
+        <label for="district"><b>Select District:</b></label>
+        <select id="district" onchange="loadData()" style="padding: 5px; margin-left: 10px;">
+          <!-- Using standard districts we support -->
+          <option value="Srikakulam">Srikakulam</option>
+          <option value="Vizianagaram">Vizianagaram</option>
+          <option value="Visakhapatnam">Visakhapatnam</option>
+          <option value="East Godavari">East Godavari</option>
+          <option value="West Godavari">West Godavari</option>
+          <option value="Krishna">Krishna</option>
+          <option value="Guntur">Guntur</option>
+          <option value="Prakasam">Prakasam</option>
+          <option value="Nellore">Nellore</option>
+          <option value="Kurnool">Kurnool</option>
+          <option value="Kadapa">Kadapa</option>
+          <option value="Anantapur">Anantapur</option>
+          <option value="Chittoor">Chittoor</option>
+          <option value="Adilabad">Adilabad</option>
+          <option value="Nizamabad">Nizamabad</option>
+          <option value="Karimnagar">Karimnagar</option>
+          <option value="Warangal">Warangal</option>
+          <option value="Khammam">Khammam</option>
+          <option value="Nalgonda">Nalgonda</option>
+          <option value="Mahbubnagar">Mahbubnagar</option>
+          <option value="Rangareddy" selected>Rangareddy</option>
+          <option value="Hyderabad">Hyderabad</option>
+          <option value="Medak">Medak</option>
+        </select>
+      </div>
+
+      <div id="tableContainer" style="display: flex; justify-content: center;">
+        <!-- Table renders here -->
+      </div>
+    </section>
+  </div>
+  <script>
+    function getRisk(stress, yieldVal) {
+      if (stress > 0.6 || yieldVal < 25) return "HIGH";
+      if (stress > 0.3 || yieldVal < 50) return "MEDIUM";
+      return "LOW";
+    }
+
+    function renderTable(data) {
+      if (!data || data.length === 0) {
+        document.getElementById("tableContainer").innerHTML = "<p>No data found for this district.</p>";
+        return;
+      }
+
+      let html = `
+        <table style="border-collapse: collapse; width: 80%; text-align: left; background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+          <tr style="background: #333; color: white;">
+            <th style="padding: 10px; border: 1px solid #ddd;">Farmer ID</th>
+            <th style="padding: 10px; border: 1px solid #ddd;">Crop ID</th>
+            <th style="padding: 10px; border: 1px solid #ddd;">Yield</th>
+            <th style="padding: 10px; border: 1px solid #ddd;">Stress</th>
+            <th style="padding: 10px; border: 1px solid #ddd;">Risk</th>
+          </tr>
+      `;
+
+      data.forEach(row => {
+        const risk = getRisk(row.stress_score, row.predicted_yield);
+        let color = risk === "HIGH" ? "#ffcccc" :
+                    risk === "MEDIUM" ? "#fff3cd" :
+                    "#ccffcc";
+
+        html += `
+          <tr style="background:${color}; border: 1px solid #ddd;">
+            <td style="padding: 10px; border: 1px solid #ddd;">${row.farmer_id}</td>
+            <td style="padding: 10px; border: 1px solid #ddd;">${row.crop_id}</td>
+            <td style="padding: 10px; border: 1px solid #ddd;">${row.predicted_yield}</td>
+            <td style="padding: 10px; border: 1px solid #ddd;">${Number(row.stress_score).toFixed(2)}</td>
+            <td style="padding: 10px; border: 1px solid #ddd; font-weight: bold;">${risk}</td>
+          </tr>
+        `;
+      });
+
+      html += "</table>";
+      document.getElementById("tableContainer").innerHTML = html;
+    }
+
+    async function loadData() {
+      try {
+        const district = document.getElementById("district").value;
+        const res = await fetch(`/admin/data?district=${district}`);
+        const data = await res.json();
+        renderTable(data);
+      } catch (err) {
+        console.error("Failed to load admin data", err);
+        document.getElementById("tableContainer").innerHTML = "<p class='error'>Failed to load data. Please check connection.</p>";
+      }
+    }
+
+    // Initial load
+    window.onload = loadData;
+  </script>
+</body>
+</html>

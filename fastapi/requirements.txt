@@ -1,0 +1,15 @@
+
+fastapi
+uvicorn
+joblib
+numpy
+scikit-learn
+xgboost
+lightgbm
+catboost
+pandas
+opencv-python
+python-multipart
+mysql-connector-python
+bcrypt
+requests

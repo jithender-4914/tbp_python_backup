@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>User Login</title>
+  <link rel="stylesheet" href="/frontend/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h1>User Login</h1>
+      <p>Use user credentials to access dashboard.</p>
+      <form method="post" action="/login/user">
+        <label>Username
+          <input name="username" required placeholder="user" />
+        </label>
+        <label>Password
+          <input name="password" type="password" required placeholder="user123" />
+        </label>
+        <p id="loginError" class="error" style="display:none;">Invalid credentials.</p>
+        <div class="row">
+          <button type="submit">Login</button>
+          <a class="button ghost" href="/">Back</a>
+        </div>
+        <p class="small">New here? <a href="/register">Create an account</a></p>
+      </form>
+    </div>
+  </div>
+  <script src="/frontend/login.js"></script>
+</body>
+</html>

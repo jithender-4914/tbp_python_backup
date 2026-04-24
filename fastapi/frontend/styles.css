@@ -1,0 +1,249 @@
+:root {
+  --bg-a: #f4f7ff;
+  --bg-b: #eefdf7;
+  --card: #ffffff;
+  --ink: #102234;
+  --muted: #5a6d7d;
+  --line: #dbe4ec;
+  --accent: #1f6feb;
+  --accent-2: #16a34a;
+  --danger: #b42318;
+  --shadow: 0 18px 45px rgba(16, 34, 52, 0.13);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Trebuchet MS", "Gill Sans", "Segoe UI", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 5% 0%, #fef3c7 0%, transparent 35%),
+    radial-gradient(circle at 95% 100%, #d1fae5 0%, transparent 35%),
+    linear-gradient(125deg, var(--bg-a), var(--bg-b));
+  line-height: 1.5;
+}
+
+.container {
+  width: min(960px, 100%);
+  margin: 0 auto;
+  padding: 26px;
+}
+
+.card {
+  background: linear-gradient(180deg, #ffffff 0%, #fcfdff 100%);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  padding: 22px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 24px 50px rgba(16, 34, 52, 0.16);
+}
+
+h1 {
+  margin: 0 0 10px;
+  letter-spacing: 0.2px;
+}
+
+h2 {
+  margin-top: 0;
+  margin-bottom: 10px;
+  font-size: 1.1rem;
+}
+
+p {
+  color: var(--muted);
+}
+
+.grid {
+  display: grid;
+  gap: 16px;
+}
+
+.grid.two {
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  margin-top: 12px;
+}
+
+input,
+select,
+button {
+  width: 100%;
+  margin-top: 6px;
+  padding: 11px 12px;
+  border-radius: 12px;
+  border: 1px solid #c8d5e2;
+  font-size: 14px;
+  background: #ffffff;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: #8bb7ff;
+  box-shadow: 0 0 0 3px rgba(31, 111, 235, 0.15);
+}
+
+button,
+.button {
+  display: inline-block;
+  border: none;
+  text-align: center;
+  color: #fff;
+  text-decoration: none;
+  background: linear-gradient(130deg, var(--accent), var(--accent-2));
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+button:hover,
+.button:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.03);
+}
+
+.button.ghost {
+  background: #e7edf7;
+  color: #0f172a;
+  border: 1px solid #d2ddeb;
+}
+
+.row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.row > * {
+  flex: 1;
+  min-width: 140px;
+}
+
+.small {
+  font-size: 13px;
+}
+
+.error {
+  color: var(--danger);
+  font-weight: 700;
+  margin-top: 10px;
+}
+
+.output {
+  margin-top: 12px;
+  background: #f8fbff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  min-height: 46px;
+}
+
+.top-nav {
+  margin-bottom: 14px;
+}
+
+.dashboard-shell {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.primary-action {
+  margin-top: 16px;
+  min-height: 46px;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+button:disabled,
+.button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.45);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.result-empty {
+  border: 1px dashed #b8c7da;
+  border-radius: 12px;
+  padding: 16px;
+  color: var(--muted);
+  background: #f8fbff;
+}
+
+.result-card {
+  background: linear-gradient(180deg, #f8fbff 0%, #f2fff8 100%);
+  border: 1px solid #d7e6f7;
+  border-radius: 14px;
+  padding: 12px;
+  display: grid;
+  gap: 10px;
+}
+
+.result-item {
+  background: #ffffff;
+  border: 1px solid #dbe4ec;
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.result-label {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.result-value {
+  color: var(--ink);
+  font-size: 1.03rem;
+  font-weight: 700;
+}
+
+.hidden {
+  display: none !important;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 720px) {
+  .container {
+    padding: 16px;
+  }
+
+  .card {
+    padding: 16px;
+    border-radius: 16px;
+  }
+}

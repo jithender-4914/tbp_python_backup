@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Register</title>
+  <link rel="stylesheet" href="/frontend/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h1>Create Account</h1>
+      <p>New users can register here and continue to their role dashboard.</p>
+      <form method="post" action="/register">
+        <label>Role
+          <select name="role" id="roleSelect" required>
+            <option value="user">User</option>
+            <option value="admin">Admin</option>
+          </select>
+        </label>
+        <label>Username
+          <input name="username" required placeholder="Enter username" />
+        </label>
+        <label>Email
+          <input name="email" type="email" required placeholder="Enter email" />
+        </label>
+        <label>Password
+          <input name="password" type="password" required placeholder="Enter password" />
+        </label>
+        <label>Confirm Password
+          <input name="confirm_password" type="password" required placeholder="Repeat password" />
+        </label>
+        <p id="registerError" class="error" style="display:none;">Unable to register.</p>
+        <div class="row">
+          <button type="submit">Register</button>
+          <a class="button ghost" href="/">Back</a>
+        </div>
+      </form>
+    </div>
+  </div>
+  <script src="/frontend/register.js"></script>
+</body>
+</html>

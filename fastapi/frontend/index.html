@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Crop Yield Portal</title>
+  <link rel="stylesheet" href="/frontend/styles.css" />
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      background: linear-gradient(to right, #e0f7fa, #e8f5e9);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    .landing-card {
+      background: #fff;
+      max-width: 600px;
+      width: 100%;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      box-sizing: border-box;
+      margin: 20px;
+    }
+    .landing-card h1 {
+      font-size: 32px;
+      margin-top: 0;
+      margin-bottom: 10px;
+      color: #333;
+    }
+    .landing-card p.subtitle {
+      color: #777;
+      font-size: 16px;
+      margin-top: 0;
+      margin-bottom: 30px;
+    }
+    .landing-card p.instruction {
+      color: #555;
+      margin-bottom: 20px;
+      font-weight: 500;
+      font-size: 18px;
+    }
+    .btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      margin-top: 20px;
+    }
+    .landing-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 50px;
+      border-radius: 10px;
+      font-weight: bold;
+      text-decoration: none;
+      font-size: 16px;
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+    }
+    .landing-btn:hover {
+      transform: scale(1.03);
+      box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+    }
+    .btn-admin {
+      background: linear-gradient(135deg, #4facfe, #00f2fe);
+      color: #fff;
+    }
+    .btn-user {
+      background: linear-gradient(135deg, #43e97b, #38f9d7);
+      color: #fff;
+    }
+    .btn-register {
+      background: #e0e0e0;
+      color: #333;
+    }
+    .landing-footer {
+      margin-top: 30px;
+      font-size: 13px;
+      color: #aaa;
+    }
+  </style>
+</head>
+<body>
+  <div class="landing-card">
+    <h1>🌾 Crop Yield Intelligence</h1>
+    <p class="subtitle">AI-powered crop monitoring & risk analysis platform</p>
+    
+    <p class="instruction">Select your role to continue</p>
+    
+    <div class="btn-group">
+      <a class="landing-btn btn-admin" href="/login/admin">👨‍💼 Admin Login</a>
+      <a class="landing-btn btn-user" href="/login/user">👨‍🌾 User Login</a>
+      <a class="landing-btn btn-register" href="/register">📝 Register</a>
+    </div>
+    
+    <div class="landing-footer">
+      Powered by AI • Built for Smart Agriculture
+    </div>
+  </div>
+</body>
+</html>
