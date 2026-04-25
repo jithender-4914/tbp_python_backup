@@ -71,15 +71,26 @@
               <span class="result-label">District</span>
               <span id="resultDistrict" class="result-value">-</span>
             </div>
-            <div>
-              <span class="result-label">JSON Output</span>
-              <pre id="resultJson" class="output"></pre>
+            
+            <div style="margin-top: 15px;">
+              <button type="button" id="toggleTechDetails" class="button ghost" style="width: 100%; font-size: 0.9em;">Show Technical Details 🔽</button>
+            </div>
+            
+            <div id="techDetails" class="hidden" style="margin-top: 10px; padding: 10px; background: rgba(0,0,0,0.03); border-radius: 4px;">
+              <div style="font-weight: bold; margin-bottom: 8px; font-size: 0.9em;">Weather Summary (Last 7 Days):</div>
+              <ul style="margin: 0; padding-left: 20px; font-size: 0.85em; list-style-type: disc;">
+                <li style="margin-bottom: 4px;">Average Temperature: <span id="resultTemp">-</span></li>
+                <li style="margin-bottom: 4px;">Total Rainfall: <span id="resultRainfall">-</span></li>
+              </ul>
+              <div style="margin-top: 8px; font-size: 0.85em;">
+                <strong>Coordinates:</strong> <span id="resultCoords">-</span>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
   </div>
-  <script src="/frontend/dashboard.js"></script>
+  <script src="/frontend/dashboard.js?v=3"></script>
 </body>
 </html>

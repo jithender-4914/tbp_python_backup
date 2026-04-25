@@ -611,20 +611,20 @@ def predict(req:RequestModel):
         if conn is not None:
             conn.close()
 
+    avg_temp = (temp_max + temp_min) / 2.0
     return {
-        "district":district,
-        "coordinates":{
-            "latitude":lat,
-            "longitude":lon
+        "district": district,
+        "coordinates": {
+            "latitude": lat,
+            "longitude": lon
         },
-        "crop":crop,
-        "rainfall_total": round(total_rainfall, 2),
-        "average_temp_max":temp_max,
-        "average_temp_min":temp_min,
-        "predicted_yield":final_yield,
+        "crop": crop,
+        "predicted_yield": final_yield,
         "stress_score": round(stress_score, 6),
-        "rainfall_risk": rain_risk,
-        "ai_validation": validation,
+        "weather": {
+            "avg_temp": round(avg_temp, 1),
+            "total_rainfall": round(total_rainfall, 2)
+        }
     }
 
 
@@ -777,8 +777,7 @@ async def predict_and_store(
             "district": pred.get("district", ""),
             "predicted_yield": predicted_yield,
             "stress_score": round(metrics["stress_score"], 4),
-            "rainfall_total": pred.get("rainfall_total", 0.0),
-            "rainfall_risk": pred.get("rainfall_risk", "")
+            "weather": pred.get("weather", {})
         }
     except mysql.connector.Error as exc:
         raise HTTPException(status_code=500, detail=f"Database error: {str(exc)}")

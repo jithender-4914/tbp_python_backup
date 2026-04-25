@@ -42,7 +42,11 @@ const resultCard = document.getElementById("resultCard");
 const resultYield = document.getElementById("resultYield");
 const resultStress = document.getElementById("resultStress");
 const resultDistrict = document.getElementById("resultDistrict");
-const resultJson = document.getElementById("resultJson");
+const toggleTechDetails = document.getElementById("toggleTechDetails");
+const techDetails = document.getElementById("techDetails");
+const resultRainfall = document.getElementById("resultRainfall");
+const resultTemp = document.getElementById("resultTemp");
+const resultCoords = document.getElementById("resultCoords");
 const cropInput = form.querySelector('[name="crop"]');
 const latitudeInput = form.querySelector('input[name="latitude"]');
 const longitudeInput = form.querySelector('input[name="longitude"]');
@@ -80,15 +84,55 @@ function renderResult(predictData, analyzeData) {
   if (resultYield) resultYield.textContent = predictData?.predicted_yield ?? "N/A";
   if (resultStress) resultStress.textContent = analyzeData?.stress_score ?? "N/A";
   if (resultDistrict) resultDistrict.textContent = predictData?.district || "N/A";
-  if (resultJson) {
-    const combined = {
-      predict: predictData,
-      analyze: analyzeData,
-    };
-    resultJson.textContent = JSON.stringify(combined, null, 2);
+  
+  const weather = predictData?.weather;
+  if (weather && resultRainfall && resultTemp) {
+    const temp = weather.avg_temp;
+    const rain = weather.total_rainfall;
+
+    let tempInsight = "Normal";
+    if (temp > 32) tempInsight = "High Temperature Stress";
+    else if (temp < 25) tempInsight = "Low Temperature";
+
+    let rainInsight = "Moderate Rainfall";
+    if (rain > 100) rainInsight = "Heavy Rainfall";
+    else if (rain < 40) rainInsight = "Low Rainfall";
+
+    resultTemp.textContent = `${temp.toFixed(1)}°C → "${tempInsight}"`;
+    resultRainfall.textContent = `${rain.toFixed(1)} mm → "${rainInsight}"`;
+  } else {
+    if (resultTemp) resultTemp.textContent = "N/A";
+    if (resultRainfall) resultRainfall.textContent = "N/A";
   }
+
+  if (resultCoords) {
+    const lat = analyzeData?.latitude ?? predictData?.coordinates?.latitude;
+    const lon = analyzeData?.longitude ?? predictData?.coordinates?.longitude;
+    if (lat !== undefined && lat !== null && lon !== undefined && lon !== null) {
+      resultCoords.textContent = `${lat.toFixed(4)}, ${lon.toFixed(4)}`;
+    } else {
+      resultCoords.textContent = "N/A";
+    }
+  }
+
   if (resultPlaceholder) resultPlaceholder.classList.add("hidden");
   if (resultCard) resultCard.classList.remove("hidden");
+}
+
+if (toggleTechDetails && techDetails) {
+  // Ensure it starts hidden properly
+  techDetails.style.display = "none";
+  techDetails.classList.remove("hidden"); // Remove css class so we strictly rely on style.display
+
+  toggleTechDetails.addEventListener("click", () => {
+    if (techDetails.style.display === "none") {
+      techDetails.style.display = "block";
+      toggleTechDetails.textContent = "Hide Technical Details 🔼";
+    } else {
+      techDetails.style.display = "none";
+      toggleTechDetails.textContent = "Show Technical Details 🔽";
+    }
+  });
 }
 
 function parseFriendlyError(err) {
